@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧶 KnotsByHand — Handmade Crochet E-Commerce
 
-## Getting Started
+A modern, mobile-first e-commerce store for handcrafted crochet products. Built with **Next.js 14**, **Tailwind CSS**, and **Supabase**.
 
-First, run the development server:
+## ✨ Features
+- Guest checkout — no login required
+- Product catalog with category filters, search & sort
+- Cart with localStorage persistence
+- Razorpay payment gateway (Phase 3)
+- Email + WhatsApp invoice delivery (Phase 3)
+- Owner dashboard with analytics (Phase 4)
+- Order tracking without login (Phase 5)
 
+## 🚀 Getting Started
+
+### 1. Setup Environment
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
+# Fill in your Supabase credentials
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Setup Database
+- Create a new project on [supabase.com](https://supabase.com)
+- Copy your Project URL and anon key into `.env.local`
+- Run `supabase/schema.sql` in the Supabase SQL Editor
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Install & Run
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+## 📁 Project Structure
+```
+src/
+├── app/              # Pages (App Router)
+│   ├── page.tsx      # Homepage
+│   └── shop/         # Shop page
+├── components/
+│   ├── cart/         # Cart context & buttons
+│   ├── home/         # Homepage sections
+│   ├── layout/       # Header, Footer
+│   ├── products/     # ProductCard
+│   ├── shop/         # Filter bar, product grid
+│   └── ui/           # Button, WhatsApp button
+├── lib/
+│   ├── supabase/     # Supabase clients (server/client)
+│   ├── products.ts   # Data fetching
+│   └── utils.ts      # Helpers (cn, formatPrice)
+├── types/            # TypeScript interfaces
+supabase/
+└── schema.sql        # Database schema
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Tech Stack
+| Tool | Purpose |
+|---|---|
+| Next.js 14 | Framework (App Router + SSR) |
+| Tailwind CSS v4 | Styling |
+| Supabase | Database + Storage |
+| Razorpay | Payments (Phase 3) |
+| Nodemailer | Invoice emails (Phase 3) |
+| Twilio | WhatsApp invoices (Phase 3) |
+| lucide-react | Icons |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Brand Colors
+- **Primary**: `#c17b4a` (Terracotta)
+- **Background**: `#fdf8f3` (Warm Cream)
+- **Secondary**: `#7d9b76` (Sage Green)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📌 Build Phases
+- [x] **Phase 1** — Setup, Homepage, Shop page
+- [ ] **Phase 2** — Product detail, Cart, Checkout
+- [ ] **Phase 3** — Payment + Invoice delivery
+- [ ] **Phase 4** — Owner Dashboard
+- [ ] **Phase 5** — Track order, About, Contact, SEO
